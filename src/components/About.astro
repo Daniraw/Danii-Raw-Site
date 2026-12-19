@@ -1,0 +1,35 @@
+---
+import Photo from './Photo.astro';
+import { SITE, t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const disc: [[string, string], [string, string]][] = [
+  [['Partidos', 'Matches'], ['Acción, emoción y ambiente, de principio a fin.', 'Action, emotion and atmosphere, from kick-off to final whistle.']],
+  [['Jugadores', 'Players'], ['Sesiones individuales con futbolistas profesionales.', 'One-to-one shoots with professional footballers.']],
+  [['Entrenamientos', 'Training'], ['El trabajo diario que nunca sale en la retransmisión.', 'The daily work that never makes the broadcast.']],
+  [['Marcas y agencias', 'Brands & agencies'], ['Contenido visual pensado para comunicar.', 'Visual content built to communicate.']],
+];
+---
+<section class="ab" id="sobre-mi" data-sec={t(lang, ['Sobre mí', 'About'])}>
+  <div class="in">
+    <div class="k mono"><span>{t(lang, ['SOBRE MÍ', 'ABOUT ME'])}</span><span>DANIEL VILLILO CORONADO</span></div>
+    <h2 class="disp">{t(lang, ['Detrás del', 'Behind the'])} <span class="serif">{t(lang, ['visor', 'lens'])}</span></h2>
+    <div class="pic">
+      <Photo k="sm2" alt={t(lang, ['Daniel Villilo fotografiando con su cámara', 'Daniel Villilo shooting with his camera'])} class="clip-rv" sizes="(min-width:900px) 40vw, 80vw" widths={[500, 800, 1066]} />
+      <div class="lbl mono"><span>DANIEL VILLILO</span><span>MARBELLA</span></div>
+    </div>
+    <div class="txt">
+      <p class="lead" data-rv>{t(lang, ['Soy Daniel Villilo, fotógrafo deportivo especializado en fútbol. Mi trabajo empieza donde termina la jugada evidente.', "I'm Daniel Villilo, a sports photographer specialising in football. My work starts where the obvious play ends."])}</p>
+      <p data-rv>{t(lang, ['Cubro partidos desde la banda con la atención puesta en todo lo que el marcador no cuenta: la presión de los últimos minutos, una celebración que se desborda, la mirada de un jugador justo antes de que todo ocurra.', "I cover matches from the touchline, watching for everything the scoreboard leaves out: the pressure of the final minutes, a celebration that boils over, a player's stare just before it all happens."])}</p>
+      <p data-rv>{t(lang, ['Trabajo con futbolistas profesionales en sesiones individuales y entrenamientos, construyendo imágenes que enseñan al jugador tal y como es: cómo se mueve, cómo compite y quién es lejos del foco del partido.', 'I work with professional footballers in one-to-one shoots and training sessions, building images that show the player as they really are: how they move, how they compete and who they are away from the matchday spotlight.'])}</p>
+      <p data-rv>{t(lang, ['También desarrollo contenido visual para marcas, agencias y proyectos ligados al fútbol, pensando cada imagen para el lugar donde va a vivir: redes sociales, campañas o piezas editoriales.', 'I also create visual content for brands, agencies and football projects, shaping every image for where it will live: social media, campaigns or editorial pieces.'])}</p>
+      <p class="quote serif" data-rv>{t(lang, ['Una buena foto deportiva no congela un instante. Lo hace durar.', "A good sports photo doesn't freeze a moment. It makes it last."])}</p>
+      <ul class="disc" data-rv>{disc.map(([a, b]) => <li><b>{t(lang, a)}</b><span>{t(lang, b)}</span></li>)}</ul>
+      <div class="facts" data-rv>
+        <div><span class="mono">{t(lang, ['BASE', 'BASED IN'])}</span><b>{SITE.location}</b></div>
+        <div><span class="mono">{t(lang, ['CÁMARA', 'CAMERA'])}</span><b>{SITE.camera}</b></div>
+        <div><span class="mono">INSTAGRAM</span><b><a href={SITE.instagramUrl} target="_blank" rel="noopener">@{SITE.instagram}</a></b></div>
+      </div>
+    </div>
+  </div>
+</section>

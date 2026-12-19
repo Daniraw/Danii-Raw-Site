@@ -1,0 +1,11 @@
+---
+/** Atributos para abrir una foto en el visor a pantalla completa */
+import { getImage } from 'astro:assets';
+import { photo, exifText } from '../data/photos';
+import { caption } from '../data/content';
+interface Props { k: string; set: string; tag?: string; class?: string; style?: string; cursor?: string; }
+const { k, set, tag = 'figure', class: cls, style, cursor = 'Ampliar|Zoom' } = Astro.props;
+const full = await getImage({ src: photo(k), width: Math.min(2000, photo(k).width), format: 'webp', quality: 82 });
+const Tag = tag as any;
+---
+<Tag class={cls} style={style} data-lb={set} data-full={full.src} data-cap={caption(k)} data-exif={exifText(k)} data-cursor={cursor} role="button" tabindex="0" aria-label={caption(k)}><slot /></Tag>

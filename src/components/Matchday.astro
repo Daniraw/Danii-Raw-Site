@@ -1,0 +1,44 @@
+---
+import Photo from './Photo.astro';
+import Lbx from './Lbx.astro';
+import { getImage } from 'astro:assets';
+import { photo, exifText } from '../data/photos';
+import { MATCH_NAMES } from '../data/content';
+import { t, url, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const blur = (await getImage({ src: photo('mf6'), width: 400, format: 'webp', quality: 60 })).src;
+const rail = ['mf2', 'mf1', 'mf3', 'mf7', 'mf4', 'mf5'];
+const gal = url(lang, 'portfolio/partidos');
+---
+<section class="md" id="matchday" data-sec="Matchday">
+  <div class="blur" aria-hidden="true"><img src={blur} alt="" loading="lazy" /></div>
+  <div class="big disp" aria-hidden="true"><span class="b1">Match</span><span class="b2">day</span></div>
+  <a class="frame" href={gal} data-label={t(lang, ['Partidos', 'Matches'])} data-cursor={t(lang, ['Ver', 'View'])} aria-label={t(lang, ['Galería de partidos', 'Matches gallery'])}>
+    <Photo k="mf6" alt="Ohemeng, Marbella FC" sizes="(min-width:900px) 60vh, 100vw" widths={[600, 900, 1200, 1600]} />
+  </a>
+  <div class="cap">
+    <div><h2 class="disp" style="margin:0;font-size:clamp(40px,6vw,104px)">Marbella FC</h2><p>{t(lang, ['Partidos desde la banda con acreditación de temporada: la acción, las celebraciones y todo lo que pasa alrededor del balón.', 'Matches from the touchline with a season accreditation: the action, the celebrations and everything happening around the ball.'])}</p></div>
+    <div class="mono">OHEMENG<br />{exifText('mf6')}</div>
+  </div>
+</section>
+<section class="hz" id="partidos" data-sec={t(lang, ['Partidos', 'Matches'])}>
+  <div class="rail">
+    <div class="intro-card">
+      <h3 class="disp">{t(lang, ['Partidos', 'Matches'])}</h3>
+      <p>{t(lang, ['Cada partido tiene su propio guion. Mi trabajo es contarlo desde la banda, de la primera carrera a la última celebración.', 'Every match writes its own script. My job is to tell it from the touchline, from the first sprint to the last celebration.'])}</p>
+      <a class="btn" href={gal} data-label={t(lang, ['Partidos', 'Matches'])}>{t(lang, ['Ver galería completa', 'View full gallery'])}<span class="ar">→</span></a>
+    </div>
+    {rail.map((k) => (
+      <Lbx k={k} set="rail">
+        <Photo k={k} alt={`${MATCH_NAMES[k]}, Marbella FC`} sizes="(min-width:900px) 40vh, 50vw" widths={[480, 800, 1100]} />
+        <figcaption><span>{MATCH_NAMES[k]}</span><span class="mono">{exifText(k)}</span></figcaption>
+      </Lbx>
+    ))}
+    <div class="end">
+      <p class="serif">{t(lang, ['El partido dura noventa minutos. Una foto puede durar mucho más.', 'A match lasts ninety minutes. A photo can last much longer.'])}</p>
+      <a class="btn solid" href="#contacto" data-go="contacto" data-label={t(lang, ['Contacto', 'Contact'])}>{t(lang, ['Cubrir tu partido', 'Cover your match'])}<span class="ar">→</span></a>
+    </div>
+  </div>
+  <div class="prog"><b id="hzprog"></b></div>
+</section>

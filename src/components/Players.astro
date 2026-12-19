@@ -1,0 +1,40 @@
+---
+import { getImage } from 'astro:assets';
+import { photo } from '../data/photos';
+import { PLAYERS } from '../data/content';
+import { t, url, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cards = await Promise.all(PLAYERS.map(async (p) => ({
+  ...p,
+  imgs: await Promise.all(p.photos.slice(0, 3).map((k) => getImage({ src: photo(k), widths: [600, 900, 1200], format: 'webp', quality: 78 }))),
+})));
+const names: [string, boolean][] = [...PLAYERS.map((p): [string, boolean] => [p.name, false]), [t(lang, ['Y más', 'And more']), true]];
+---
+<section class="pl" id="jugadores" data-sec={t(lang, ['Jugadores', 'Players'])}>
+  <div class="wrap"><div class="sh" style="margin-bottom:28px"><div class="k mono"><span>{t(lang, ['SESIONES INDIVIDUALES', 'PLAYER SESSIONS'])}</span><span>{t(lang, ['JUGADORES PROFESIONALES', 'PROFESSIONAL PLAYERS'])}</span></div></div></div>
+  <div class="loop names disp" id="names" data-speed="70" role="marquee" aria-label={t(lang, ['Jugadores de sesiones individuales', 'Players from one-to-one sessions'])}>
+    <div class="lt">{names.map(([n, o]) => <span class={o ? 'o' : ''}>{n}<i class="st" aria-hidden="true"></i></span>)}</div>
+  </div>
+  <div class="lctl mono">
+    <span class="hov">{t(lang, ['Arrastra para moverlo · se pausa al pasar el ratón', 'Drag to scrub · pauses on hover'])}</span>
+    <span class="tch">{t(lang, ['Desliza para moverlo', 'Swipe to scrub'])}</span>
+    <button class="pause" type="button" data-for="names" aria-pressed="false" data-on={t(lang, ['Pausar', 'Pause'])} data-off={t(lang, ['Reanudar', 'Play'])}><span class="pi" aria-hidden="true"></span><span class="pl-t">{t(lang, ['Pausar', 'Pause'])}</span></button>
+  </div>
+  <div class="pgrid">
+    {cards.map((p, i) => (
+      <a class="pcard" href={url(lang, `portfolio/${p.slug}`)} data-label={p.name} data-cursor={t(lang, ['Galería', 'Gallery'])}>
+        <div class="ph clip-rv" data-cliprv>
+          {p.imgs.map((im, j) => <img src={im.src} srcset={im.srcSet.attribute} sizes="(min-width:900px) 40vw, 100vw" alt={j ? '' : p.name} loading="lazy" decoding="async" />)}
+        </div>
+        <span class="num mono">{String(i + 1).padStart(2, '0')} / {String(cards.length).padStart(2, '0')}</span>
+        <div class="meta"><div><h3 class="disp">{p.name}</h3><div class="club">{p.club ? `${p.club} · ` : ''}{t(lang, ['Sesión individual', 'One-to-one session'])}</div></div><span class="mono" style="color:var(--dim)">{p.photos.length} {t(lang, ['FOTOS', 'PHOTOS'])}</span></div>
+      </a>
+    ))}
+    <div class="pnote" data-rv>
+      <span class="serif">{t(lang, ['Sesiones individuales para Magno Marbella.', 'One-to-one sessions for Magno Marbella.'])}</span>
+      <p>{t(lang, ['Retrato, acción y entrenamiento con futbolistas profesionales. Cada sesión se construye alrededor del jugador: su posición, su forma de moverse y la imagen que quiere proyectar.', 'Portraits, action and training with professional footballers. Each session is built around the player: their position, the way they move and the image they want to project.'])}</p>
+      <a class="btn" href={url(lang, 'portfolio/sesiones-individuales')} data-label={t(lang, ['Sesiones individuales', 'Player sessions'])}>{t(lang, ['Ver todas las sesiones', 'See all sessions'])}<span class="ar">→</span></a>
+    </div>
+  </div>
+</section>

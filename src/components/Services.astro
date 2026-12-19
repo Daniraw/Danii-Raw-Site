@@ -1,0 +1,35 @@
+---
+import Photo from './Photo.astro';
+import { getImage } from 'astro:assets';
+import { photo } from '../data/photos';
+import { SERVICES } from '../data/content';
+import { t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const pics = await Promise.all(SERVICES.map((s) => getImage({ src: photo(s.photo), widths: [600, 900, 1200], format: 'webp', quality: 78 })));
+---
+<section class="sv" id="servicios" data-sec={t(lang, ['Servicios', 'Services'])}>
+  <div class="sh">
+    <div class="k mono"><span>{t(lang, ['SERVICIOS', 'SERVICES'])}</span><span>{SERVICES.length} {t(lang, ['TIPOS DE TRABAJO', 'TYPES OF WORK'])}</span></div>
+    <h2 class="disp" data-split>{t(lang, ['Servicios', 'Services'])}</h2>
+    <p>{t(lang, ['Para clubes, jugadores, agencias, marcas, medios y organizadores de eventos. Abre cada servicio para ver qué incluye.', 'For clubs, players, agencies, brands, media and event organisers. Open each service to see what it covers.'])}</p>
+  </div>
+  <div class="lay">
+    <ul class="svl">
+      {SERVICES.map((s, i) => (
+        <li class={i ? '' : 'on'} data-i={i} data-en={s.en}>
+          <button type="button" aria-expanded={i ? 'false' : 'true'} aria-controls={`sv-${i}`}><span class="t disp">{t(lang, s.name)}{lang === 'es' && <small>{s.en}</small>}</span><span class="pm" aria-hidden="true"></span></button>
+          <div class="body" id={`sv-${i}`} style={i ? undefined : 'height:auto'}><Photo k={s.photo} sizes="100vw" widths={[480, 800]} /><p>{t(lang, s.desc)}</p></div>
+        </li>
+      ))}
+    </ul>
+    <div class="svpic"><div class="ph">{pics.map((p, i) => <img src={p.src} srcset={p.srcSet.attribute} sizes="40vw" alt="" class={i ? '' : 'on'} loading="lazy" decoding="async" />)}</div><span class="lbl mono" id="svlbl">{SERVICES[0].en.toUpperCase()}</span></div>
+  </div>
+  <div class="diff">
+    <h3 class="disp">{t(lang, ['¿Buscas algo', 'Looking for something'])} <span class="serif">{t(lang, ['distinto?', 'different?'])}</span></h3>
+    <div>
+      <p>{t(lang, ['Si tu proyecto no encaja en ninguna de estas categorías, escríbeme igualmente. Siempre estoy abierto a nuevas ideas y oportunidades.', "If your project doesn't fit into any of the categories above, feel free to get in touch. I'm always open to new ideas and opportunities."])}</p>
+      <a class="btn solid" href="#contacto" data-go="contacto" data-label={t(lang, ['Contacto', 'Contact'])}>{t(lang, ['Cuéntame tu idea', 'Tell me your idea'])}<span class="ar">→</span></a>
+    </div>
+  </div>
+</section>

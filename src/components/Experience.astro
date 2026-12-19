@@ -1,0 +1,36 @@
+---
+import { LOGOS, RELATIONS } from '../data/content';
+import { t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="ex" id="experiencia" data-sec={t(lang, ['Experiencia', 'Experience'])}>
+  <div class="sh">
+    <div class="k mono"><span>{t(lang, ['EXPERIENCIA Y COLABORACIONES', 'EXPERIENCE & COLLABORATIONS'])}</span><span>{t(lang, ['CLUBES · COMPETICIONES · MARCAS', 'CLUBS · COMPETITIONS · BRANDS'])}</span></div>
+    <h2 class="disp" data-split>{t(lang, ['Experiencia', 'Experience'])}</h2>
+    <p>{t(lang, ['Clubes, competiciones, marcas y agencias con los que he trabajado o cuyos partidos y jugadores he fotografiado. Cada uno indica el tipo de relación.', 'Clubs, competitions, brands and agencies I have worked with, or whose matches and players I have photographed. Each one states the type of relationship.'])}</p>
+  </div>
+  <div class="loop logos" id="logos" data-speed="52" role="marquee" aria-label={t(lang, ['Escudos y logotipos', 'Crests and logos'])}>
+    <div class="lt">
+      {LOGOS.map((l) => l.more ? (
+        <div class="tile more"><span class="word disp">{t(lang, ['Y', 'And'])} <i>{t(lang, ['más', 'more'])}</i></span><span class="rel mono">{t(lang, l.rel).toUpperCase()}</span></div>
+      ) : (
+        <div class="tile" data-k={l.key}>
+          {l.word ? <span class="word disp" set:html={l.word} /> : (
+            <div class="lg"><img class="m" src={`/logos/${l.key}-m.webp`} alt="" draggable="false" loading="lazy" /><img class="c" src={`/logos/${l.key}.webp`} alt={l.name} draggable="false" loading="lazy" /></div>
+          )}
+          <span class="nm">{l.name}</span><span class="rel mono">{t(lang, l.rel).toUpperCase()}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="lctl mono">
+    <span class="hov">{t(lang, ['Pasa el ratón por un escudo para verlo en color · arrastra para moverlo', 'Hover a crest to see it in colour · drag to scrub'])}</span>
+    <span class="tch">{t(lang, ['Toca un escudo para verlo en color · desliza para moverlo', 'Tap a crest to see it in colour · swipe to scrub'])}</span>
+    <button class="pause" type="button" data-for="logos" aria-pressed="false" data-on={t(lang, ['Pausar', 'Pause'])} data-off={t(lang, ['Reanudar', 'Play'])}><span class="pi" aria-hidden="true"></span><span class="pl-t">{t(lang, ['Pausar', 'Pause'])}</span></button>
+  </div>
+  <div class="rels">
+    {RELATIONS.map((r) => <div data-rv><span class="mono">{t(lang, r.tag).toUpperCase()}</span><h4 class="disp">{t(lang, r.title)}</h4><p>{t(lang, r.text)}</p></div>)}
+  </div>
+  <p class="disc-note">{t(lang, ['Los escudos y logotipos pertenecen a sus respectivos propietarios. Aparecen para identificar clubes, competiciones, marcas y agencias con los que he trabajado o cuyos partidos y jugadores he fotografiado. No implican patrocinio ni colaboración oficial salvo donde se indica.', 'Crests and logos belong to their respective owners. They identify clubs, competitions, brands and agencies I have worked with, or whose matches and players I have photographed. They do not imply sponsorship or an official partnership unless stated.'])}</p>
+</section>

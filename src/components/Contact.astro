@@ -1,0 +1,49 @@
+---
+import { SITE, t, type Lang } from '../data/site';
+import { SERVICES, WORK_WITH } from '../data/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const subject = encodeURIComponent(t(lang, ['Proyecto fotográfico', 'Photography project']));
+const L = {
+  ready: t(lang, ['Tu mensaje está preparado.', 'Your message is ready.']),
+  fallback: t(lang, ['Se ha intentado abrir tu aplicación de correo. Si no se ha abierto, usa el botón o copia el texto y envíalo a', 'We tried to open your email app. If it did not open, use the button or copy the text and send it to']),
+  open: t(lang, ['Abrir correo', 'Open email']), copy: t(lang, ['Copiar mensaje', 'Copy message']), copied: t(lang, ['Copiado', 'Copied']),
+  sending: t(lang, ['Enviando…', 'Sending…']),
+  sent: t(lang, ['Mensaje enviado. Te responderé lo antes posible.', "Message sent. I'll get back to you as soon as possible."]),
+  error: t(lang, ['No se ha podido enviar. Escríbeme directamente a', "It couldn't be sent. Email me directly at"]),
+  name: t(lang, ['Nombre', 'Name']), project: t(lang, ['Proyecto', 'Project']), date: t(lang, ['Fecha', 'Date']),
+};
+---
+<section class="ct" id="contacto" data-sec={t(lang, ['Contacto', 'Contact'])}>
+  <div class="k mono" style="display:flex;justify-content:space-between;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:clamp(30px,6vh,60px)"><span>{t(lang, ['CONTACTO Y RESERVAS', 'CONTACT & BOOKINGS'])}</span><span>{t(lang, ['RESPUESTA POR EMAIL', 'REPLY BY EMAIL'])}</span></div>
+  <h2 class="huge disp" id="huge">{t(lang, ['Hablemos', "Let's talk"])}</h2>
+  <a class="mail" href={`mailto:${SITE.email}?subject=${subject}`} data-cursor={t(lang, ['Escribir', 'Write'])}>{SITE.email} <span class="ar" aria-hidden="true">↗</span></a>
+  <div class="lay">
+    <div class="side">
+      <p>{t(lang, ['Cuéntame qué tienes en mente: un partido, una sesión, una campaña o algo que todavía no tiene nombre. Trabajo con:', "Tell me what you have in mind: a match, a shoot, a campaign or something that doesn't have a name yet. I work with:"])}</p>
+      <ul class="who">{WORK_WITH.map((w) => <li>{t(lang, w)}</li>)}</ul>
+      <div class="cinfo">
+        <div><span class="mono">EMAIL</span><span style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="v" href={`mailto:${SITE.email}`} style="padding:0;border:0">{SITE.email}</a><button class="copy" type="button" data-copy={SITE.email} data-done={L.copied}>{t(lang, ['Copiar', 'Copy'])}</button></span></div>
+        <a href={SITE.instagramUrl} target="_blank" rel="noopener"><span class="mono">INSTAGRAM</span><span class="v">@{SITE.instagram} ↗</span></a>
+        <div><span class="mono">{t(lang, ['BASE', 'BASED IN'])}</span><span>{SITE.location}</span></div>
+      </div>
+    </div>
+    <form class="f" id="form" novalidate data-key={SITE.web3formsKey} data-email={SITE.email} data-l={JSON.stringify(L)}>
+      <div class="fld"><label for="f-name">{L.name}</label><input id="f-name" name="name" autocomplete="name" required /><span class="err">{t(lang, ['Obligatorio', 'Required'])}</span></div>
+      <div class="fld"><label for="f-mail">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required /><span class="err">{t(lang, ['Email no válido', 'Invalid email'])}</span></div>
+      <div class="fld up"><label for="f-type">{t(lang, ['Tipo de proyecto', 'Type of project'])}</label>
+        <select id="f-type" name="project">
+          {SERVICES.map((s) => <option value={s.en}>{t(lang, s.name)}</option>)}
+          <option value="Other">{t(lang, ['Algo distinto', 'Something different'])}</option>
+        </select><span class="chev" aria-hidden="true"></span></div>
+      <div class="fld"><label for="f-date">{t(lang, ['Fecha aproximada (opcional)', 'Approximate date (optional)'])}</label><input id="f-date" name="date" /></div>
+      <div class="fld full"><label for="f-msg">{t(lang, ['Cuéntame el proyecto', 'Tell me about the project'])}</label><textarea id="f-msg" name="message" rows="4" required></textarea><span class="err">{t(lang, ['Escribe un mensaje', 'Write a message'])}</span></div>
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="send">
+        <small>{SITE.web3formsKey ? t(lang, ['Tu mensaje me llega directamente por email.', 'Your message reaches me directly by email.']) : t(lang, [`Al enviar se abre tu aplicación de correo con el mensaje ya preparado para ${SITE.email}.`, `Sending opens your email app with the message ready for ${SITE.email}.`])}</small>
+        <button class="btn solid" type="submit">{t(lang, ['Enviar mensaje', 'Send message'])}<span class="ar">→</span></button>
+      </div>
+      <div class="fstat" id="fstat" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+---
+import Photo from './Photo.astro';
+import { t, type Lang } from '../data/site';
+import { HERO_COLUMNS, HERO_HUD } from '../data/content';
+import { exifText } from '../data/photos';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const hud = HERO_HUD.map(([txt, k]) => [txt, exifText(k)]);
+---
+<section class="hero" id="top" data-sec={t(lang, ['Inicio', 'Home'])}>
+  <div class="cols" aria-hidden="true">
+    {HERO_COLUMNS.map((col, ci) => (
+      <div class="col"><div class="track lt">
+        {col.map((k) => <Photo k={k} sizes="(min-width:900px) 25vw, 50vw" widths={[360, 540, 720]} eager={ci < 2} />)}
+      </div></div>
+    ))}
+  </div>
+  <div class="shade"></div>
+  <div class="vf hero-vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="hud mono" aria-hidden="true" data-hud={JSON.stringify(hud)}>
+    <span class="rec"><b></b><span id="hudtxt">{hud[0][0]}</span></span>
+    <span class="hide-m" id="hudexif">{hud[0][1]}</span>
+    <span class="hide-m">MARBELLA · MÁLAGA</span>
+  </div>
+  <div class="inner">
+    <div class="hwrap">
+      <h1 class="disp" aria-label="Sports Photographer"><span class="l"><span class="w w1">Sports</span></span><span class="l"><span class="w w2">Photo<span class="hy">-</span></span><span class="w w3">grapher</span></span></h1>
+      <p class="tag serif" data-hr>{t(lang, ['Cada momento cuenta una historia.', 'Every moment tells a story.'])}</p>
+    </div>
+    <div class="row">
+      <p class="mono hmeta" data-hr>{t(lang, ['FOTÓGRAFO DEPORTIVO · FÚTBOL', 'SPORTS PHOTOGRAPHER · FOOTBALL'])}<br />MARBELLA, MÁLAGA</p>
+      <div class="ctas" data-hr>
+        <a class="btn solid" href="#portfolio" data-go="portfolio" data-label="Portfolio">{t(lang, ['Ver portfolio', 'View portfolio'])}<span class="ar">→</span></a>
+        <a class="btn" href="#matchday" data-go="matchday" data-label="Matchday">{t(lang, ['Partidos y galerías', 'Matches & galleries'])}<span class="ar">→</span></a>
+        <a class="btn" href="#sobre-mi" data-go="sobre-mi" data-label={t(lang, ['Sobre mí', 'About'])}>{t(lang, ['Sobre mí', 'About me'])}<span class="ar">→</span></a>
+        <a class="btn" href="#contacto" data-go="contacto" data-label={t(lang, ['Contacto', 'Contact'])}>{t(lang, ['Contacto y reservas', 'Contact & bookings'])}<span class="ar">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>

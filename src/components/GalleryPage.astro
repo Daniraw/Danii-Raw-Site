@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from './Photo.astro';
+import Lbx from './Lbx.astro';
+import { exifText, isWide } from '../data/photos';
+import { GALLERIES, caption, type Gallery } from '../data/content';
+import { t, url, type Lang } from '../data/site';
+interface Props { lang: Lang; g: Gallery }
+const { lang, g } = Astro.props;
+const main = GALLERIES.filter((x) => x.inIndex);
+const pos = main.indexOf(g);
+const next = pos >= 0 ? main[(pos + 1) % main.length] : main[1];
+const title = t(lang, g.title);
+---
+<Base lang={lang} path={`portfolio/${g.slug}`} ogPhoto={g.photos[0]}
+  title={`${title} · Daniraw Photography`}
+  description={`${t(lang, g.desc)} ${t(lang, ['Fotografía deportiva de fútbol por Daniel Villilo, Marbella.', 'Football sports photography by Daniel Villilo, Marbella.'])}`}>
+  <div class="gal gpage" data-sec={title}>
+    <a class="back" href={`${url(lang)}#portfolio`} data-label="Portfolio">← Portfolio</a>
+    <div class="gt">
+      <div>
+        <span class="mono" style="color:var(--dim)">{pos >= 0 ? `${t(lang, ['GALERÍA', 'GALLERY'])} ${String(pos + 1).padStart(2, '0')} / ${String(main.length).padStart(2, '0')}` : t(lang, ['SESIÓN INDIVIDUAL', 'ONE-TO-ONE SESSION'])}</span>
+        <h1 class="disp" data-split style="margin:10px 0 0;font-size:clamp(64px,12vw,220px)">{title}</h1>
+      </div>
+      <p>{t(lang, g.desc)} <span class="mono">· {g.photos.length} {t(lang, ['FOTOS', 'PHOTOS'])}</span></p>
+    </div>
+    <nav class="others" aria-label={t(lang, ['Otras galerías', 'Other galleries'])}>
+      {main.map((x) => <a href={url(lang, `portfolio/${x.slug}`)} aria-current={x === g ? 'page' : undefined} data-label={t(lang, x.title)}>{t(lang, x.title)}</a>)}
+    </nav>
+    <div class="grid">
+      {g.photos.map((k, i) => (
+        <Lbx k={k} set="gallery" class="gfig">
+          <Photo k={k} alt={caption(k)} style={`aspect-ratio:${isWide(k) ? '3/2' : '2/3'}`} sizes="(min-width:900px) 32vw, 50vw" widths={[480, 800, 1200]} eager={i < 3} />
+          <figcaption><span>{caption(k)}</span><span class="mono">{exifText(k)}</span></figcaption>
+        </Lbx>
+      ))}
+    </div>
+    <a class="nextcat" href={url(lang, `portfolio/${next.slug}`)} data-label={t(lang, next.title)}><span class="mono">{t(lang, ['SIGUIENTE GALERÍA', 'NEXT GALLERY'])}</span><span class="disp">{t(lang, next.title)}</span></a>
+  </div>
+</Base>
