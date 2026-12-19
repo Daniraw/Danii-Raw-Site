@@ -18,7 +18,6 @@ const hud = HERO_HUD.map(([txt, k]) => [txt, exifText(k)]);
   <div class="shade"></div>
   <div class="vf hero-vf" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="hud mono" aria-hidden="true" data-hud={JSON.stringify(hud)}>
-    <span class="rec"><b></b><span id="hudtxt">{hud[0][0]}</span></span>
     <span class="hide-m" id="hudexif">{hud[0][1]}</span>
     <span class="hide-m">MARBELLA · MÁLAGA</span>
   </div>

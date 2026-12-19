@@ -51,9 +51,9 @@ const jsonld = {
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   {home && <meta name="dr-home" content="1" />}
   <script is:inline>
-    (function(){var d=document.documentElement;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)d.classList.add('no-motion');
+    (function(){var d=document.documentElement;
     var seen=false;try{seen=sessionStorage.getItem('dr-intro')==='1'}catch(e){}
-    if(!rm&&!seen&&d.querySelector('meta[name=dr-home]'))d.classList.add('intro-on')})();
+    if(!seen&&d.querySelector('meta[name=dr-home]'))d.classList.add('intro-on')})();
   </script>
   <ClientRouter fallback="swap" />
 </head>

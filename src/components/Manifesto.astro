@@ -1,18 +1,14 @@
 ---
-import { getImage } from 'astro:assets';
-import { photo } from '../data/photos';
 import { t, type Lang } from '../data/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const pill = async (k: string) => (await getImage({ src: photo(k), width: 300, format: 'webp', quality: 72 })).src;
-const [p1, p2, p3] = await Promise.all(['mmav94', 'mf6', 'mmav42'].map(pill));
 ---
 <section class="mani" id="manifiesto" data-sec={t(lang, ['Manifiesto', 'Manifesto'])}>
   <div class="k mono"><span>DANIRAW PHOTOGRAPHY</span><span>{t(lang, ['FÚTBOL · MARBELLA', 'FOOTBALL · MARBELLA'])}</span></div>
   {lang === 'es' ? (
-    <p class="split">No fotografío solo partidos. Fotografío lo que pasa dentro de ellos: la <em>tensión</em> <span class="pill ph"><img src={p1} alt="" loading="lazy" /></span> antes del pitido, el grito después del gol <span class="pill ph"><img src={p2} alt="" loading="lazy" /></span> y el <em>gesto</em> de un segundo <span class="pill ph"><img src={p3} alt="" loading="lazy" /></span> que nadie más estaba mirando.</p>
+    <p class="split">No fotografío solo partidos. Fotografío lo que pasa dentro de ellos: la <em>tensión</em> antes del pitido, el grito después del gol y el <em>gesto</em> de un segundo que nadie más estaba mirando.</p>
   ) : (
-    <p class="split">I don't just photograph matches. I photograph what happens inside them: the <em>tension</em> <span class="pill ph"><img src={p1} alt="" loading="lazy" /></span> before kick-off, the roar after the goal <span class="pill ph"><img src={p2} alt="" loading="lazy" /></span> and the one-second <em>gesture</em> <span class="pill ph"><img src={p3} alt="" loading="lazy" /></span> nobody else was watching.</p>
+    <p class="split">I don't just photograph matches. I photograph what happens inside them: the <em>tension</em> before kick-off, the roar after the goal and the one-second <em>gesture</em> nobody else was watching.</p>
   )}
   <div class="foot">
     <div data-rv><b>{t(lang, ['Acreditación de temporada', 'Season accreditation'])}</b><span>{t(lang, ['Cobertura de partidos de Marbella FC desde la banda.', 'Covering Marbella FC matches from the touchline.'])}</span></div>

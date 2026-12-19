@@ -13,7 +13,8 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => c.querySelector(s) as T | null;
 const $$ = <T extends Element = HTMLElement>(s: string, c: ParentNode = document) => [...c.querySelectorAll(s)] as T[];
 const html = document.documentElement;
-const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Las animaciones y cintas funcionan siempre (cada cinta tiene botón de pausa).
+const RM = () => false;
 const fine = () => matchMedia('(hover:hover) and (pointer:fine)').matches;
 const desk = () => matchMedia('(min-width:900px)').matches;
 const pick = (s?: string) => { const p = String(s || '').split('|'); return html.lang === 'en' && p[1] ? p[1] : p[0]; };
@@ -374,7 +375,7 @@ function animate() {
   /* manifesto */
   $$('.mani p.split').forEach((p) => {
     const sp = split(p, 'words');
-    gsap.fromTo([...sp.words, ...$$('.pill', p)], { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: '.mani', start: 'top 70%', end: 'center 40%', scrub: true } });
+    gsap.fromTo(sp.words, { opacity: 0.12 }, { opacity: 1, ease: 'none', stagger: 0.05, scrollTrigger: { trigger: '.mani', start: 'top 70%', end: 'center 40%', scrub: true } });
   });
 
   /* headings + reveals */
