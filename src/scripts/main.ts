@@ -43,9 +43,24 @@ export function boot() {
 }
 
 /* ---------------- page transitions (curtain) ---------------- */
+// En móvil/táctil: fundido a negro con CSS (lo hace la tarjeta gráfica, no se traba).
+const touch = () => matchMedia('(hover:none), (pointer:coarse)').matches;
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+function fadeIn(): Promise<void> {
+  const c = $('.curtain')!;
+  gsap.killTweensOf([c, '#ctxt']); c.removeAttribute('style');
+  c.classList.add('fade'); void c.offsetWidth; c.classList.add('on');
+  return wait(260);
+}
+function fadeOut(): Promise<void> {
+  const c = $('.curtain')!;
+  c.classList.remove('on');
+  return wait(300).then(() => { if (!c.classList.contains('on')) c.classList.remove('fade'); });
+}
 function curtainIn(label: string): Promise<void> {
   const curtain = $('.curtain')!, ctxt = $('#ctxt')!;
   if (RM()) return Promise.resolve();
+  if (touch()) return fadeIn();
   ctxt.textContent = label;
   return new Promise((res) => {
     gsap.set(curtain, { visibility: 'visible', yPercent: 100 }); gsap.set(ctxt, { yPercent: 110 });
@@ -56,6 +71,7 @@ function curtainIn(label: string): Promise<void> {
 }
 function curtainOut(): Promise<void> {
   const curtain = $('.curtain')!, ctxt = $('#ctxt')!;
+  if (curtain.classList.contains('fade')) return fadeOut();
   if (getComputedStyle(curtain).visibility !== 'visible') return Promise.resolve();
   return new Promise((res) => {
     gsap.timeline({ onComplete: () => { gsap.set(curtain, { visibility: 'hidden' }); res(); } })
