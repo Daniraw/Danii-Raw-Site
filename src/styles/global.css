@@ -100,9 +100,6 @@ html.menu-open .menu-btn .ic::after{top:4px;transform:rotate(-45deg)}
 
 /* curtain (page transition) */
 .curtain{position:fixed;inset:0;z-index:150;background:#050505;transform:translateY(100%);display:grid;place-items:center;pointer-events:none;visibility:hidden}
-.curtain.fade{transform:none!important;visibility:visible!important;opacity:0;transition:opacity .25s ease}
-.curtain.fade.on{opacity:1}
-.curtain.fade .ct,.curtain.fade .vfx{display:none}
 .curtain .ct{font-size:clamp(56px,11vw,190px);overflow:hidden;text-align:center;padding:0 var(--gut)}
 .curtain .ct span{display:block}
 .curtain .vfx{position:absolute;inset:18px;pointer-events:none}
