@@ -115,7 +115,10 @@ export const LOGOS: Logo[] = [
   { key: 'paraiso', name: 'Atlético Marbella Paraíso', rel: ['Equipo fotografiado', 'Team photographed'] },
   { key: 'compadres', name: 'CD Peña Los Compadres', rel: ['Equipo fotografiado', 'Team photographed'] },
   { key: 'puerto', name: 'CD Puerto Malagueño', rel: ['Equipo fotografiado', 'Team photographed'] },
-  { key: 'vazquez', name: 'Vázquez Cultural', word: 'Vázquez<br>Cultural', rel: ['Equipo fotografiado', 'Team photographed'] },
+  { key: 'vazquez', name: 'CD Vázquez Cultural', rel: ['Equipo fotografiado', 'Team photographed'] },
+  { key: 'marbelli', name: 'FC Marbellí', rel: ['Equipo fotografiado', 'Team photographed'] },
+  { key: 'picasso', name: 'AD Pablo Picasso CF', rel: ['Equipo fotografiado', 'Team photographed'] },
+  { key: 'promesas', name: 'Marbella Promesas', rel: ['Equipo fotografiado', 'Team photographed'] },
   { key: 'more', name: '', more: true, rel: ['Otros clubes y equipos', 'Other clubs & teams'] },
 ];
 
