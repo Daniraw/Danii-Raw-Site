@@ -48,10 +48,10 @@ function curtainIn(label: string): Promise<void> {
   if (RM()) return Promise.resolve();
   ctxt.textContent = label;
   return new Promise((res) => {
-    gsap.set(curtain, { visibility: 'visible', yPercent: 100 }); gsap.set(ctxt, { yPercent: 110 });
+    gsap.set(curtain, { visibility: 'visible', y: 0, yPercent: 100 }); gsap.set(ctxt, { yPercent: 110 });
     gsap.timeline({ onComplete: () => res() })
-      .to(curtain, { yPercent: 0, duration: 0.7, ease: 'expo.inOut' })
-      .to(ctxt, { yPercent: 0, duration: 0.6, ease: 'expo.out' }, '-=.25');
+      .to(curtain, { yPercent: 0, duration: 0.65, ease: 'expo.inOut' })
+      .to(ctxt, { yPercent: 0, duration: 0.5, ease: 'expo.out' }, '-=.35');
   });
 }
 function curtainOut(): Promise<void> {
@@ -59,8 +59,8 @@ function curtainOut(): Promise<void> {
   if (getComputedStyle(curtain).visibility !== 'visible') return Promise.resolve();
   return new Promise((res) => {
     gsap.timeline({ onComplete: () => { gsap.set(curtain, { visibility: 'hidden' }); res(); } })
-      .to(ctxt, { yPercent: -110, duration: 0.45, ease: 'expo.in' }, '+=.1')
-      .to(curtain, { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, '-=.1');
+      .to(ctxt, { yPercent: -110, duration: 0.35, ease: 'expo.in' })
+      .to(curtain, { yPercent: -100, duration: 0.7, ease: 'expo.inOut' }, '-=.15');
   });
 }
 function setupTransitions() {
