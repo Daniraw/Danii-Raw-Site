@@ -15,7 +15,7 @@ export const SITE = {
    * Consíguela en https://web3forms.com escribiendo tu email; llega al momento.
    * Mientras esté vacía, el formulario abre la aplicación de correo con el mensaje preparado.
    */
-  web3formsKey: '',
+  web3formsKey: 'c3999635-f2ac-4d0b-9c04-9d3a5811afad',
 };
 
 export type Lang = 'es' | 'en';
