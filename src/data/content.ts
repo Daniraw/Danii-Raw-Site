@@ -18,7 +18,7 @@ export type Player = { slug: string; name: string; club?: string; photos: string
 export const PLAYERS: Player[] = [
   { slug: 'alvaro-valles', name: 'Álvaro Valles', club: 'Real Betis', photos: ['mmav34', 'mmav8', 'mmav18', 'mmav74', 'mmav89'] },
   { slug: 'dean-huijsen', name: 'Dean Huijsen', club: 'Real Madrid', photos: ['mmdh39', 'mmdh36', 'mmdh4', 'mmdh24', 'mmdh5'] },
-  { slug: 'orel-mangala', name: 'Orel Mangala', photos: ['mmom35', 'mmom51', 'mmom29', 'mmom14', 'mmom43'] },
+  { slug: 'orel-mangala', name: 'Orel Mangala', club: 'Getafe CF', photos: ['mmom35', 'mmom51', 'mmom29', 'mmom14', 'mmom43'] },
 ];
 
 export function playerOf(key: string): string {
