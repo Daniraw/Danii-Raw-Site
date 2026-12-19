@@ -1,0 +1,30 @@
+---
+import Photo from './Photo.astro';
+import { getImage } from 'astro:assets';
+import { photo } from '../data/photos';
+import { GALLERIES } from '../data/content';
+import { t, url, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const cats = GALLERIES.filter((g) => g.inIndex);
+const previews = await Promise.all(cats.map((c) => getImage({ src: photo(c.photos[0]), width: 640, format: 'webp', quality: 76 })));
+---
+<section class="idx" id="portfolio" data-sec="Portfolio">
+  <div class="sh">
+    <div class="k mono"><span>PORTFOLIO</span><span>{cats.length} {t(lang, ['CATEGORÍAS', 'CATEGORIES'])}</span></div>
+    <h2 class="disp" data-split>Portfolio</h2>
+    <p>{t(lang, ['Cada categoría abre su propia galería. Pasa el ratón para ver una muestra y haz clic para entrar.', 'Each category opens its own gallery. Hover for a preview and click to step inside.'])}</p>
+  </div>
+  <ul class="cats">
+    {cats.map((c, i) => (
+      <li><a href={url(lang, `portfolio/${c.slug}`)} data-i={i} data-label={t(lang, c.title)} data-cursor={t(lang, ['Abrir', 'Open'])}>
+        <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
+        <span class="t disp">{t(lang, c.title)}</span>
+        <span class="d">{t(lang, c.desc)}</span>
+        <span class="c mono">{String(c.photos.length).padStart(2, '0')}</span>
+        <span class="mthumbs">{c.photos.slice(0, 4).map((k) => <Photo k={k} sizes="64px" widths={[128]} />)}</span>
+      </a></li>
+    ))}
+  </ul>
+  <div class="float" aria-hidden="true">{previews.map((p) => <img src={p.src} alt="" loading="lazy" />)}</div>
+</section>

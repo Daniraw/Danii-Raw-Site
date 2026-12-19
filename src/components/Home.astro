@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Manifesto from './Manifesto.astro';
+import Matchday from './Matchday.astro';
+import Portfolio from './Portfolio.astro';
+import Players from './Players.astro';
+import Training from './Training.astro';
+import About from './About.astro';
+import Experience from './Experience.astro';
+import Services from './Services.astro';
+import Contact from './Contact.astro';
+import { t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang} path="" home
+  title={t(lang, ['Daniraw Photography · Fotógrafo deportivo de fútbol en Marbella', 'Daniraw Photography · Football sports photographer in Marbella'])}
+  description={t(lang, ['Daniel Villilo, fotógrafo deportivo especializado en fútbol en Marbella, Málaga: partidos, sesiones individuales con jugadores, entrenamientos y contenido para marcas y agencias.', 'Daniel Villilo, sports photographer specialising in football in Marbella, Málaga: matches, one-to-one player sessions, training and content for brands and agencies.'])}>
+  <Hero lang={lang} />
+  <Manifesto lang={lang} />
+  <Matchday lang={lang} />
+  <Portfolio lang={lang} />
+  <Players lang={lang} />
+  <Training lang={lang} />
+  <About lang={lang} />
+  <Experience lang={lang} />
+  <Services lang={lang} />
+  <Contact lang={lang} />
+</Base>

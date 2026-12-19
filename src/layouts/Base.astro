@@ -1,0 +1,135 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import { SITE, t, url, type Lang } from '../data/site';
+import { MENU } from '../data/content';
+import { photo } from '../data/photos';
+import { LOGO_D, LOGO_R, LOGO_BRACKETS } from '../data/logo';
+
+interface Props { lang: Lang; title: string; description: string; path: string; home?: boolean; ogPhoto?: string; }
+const { lang, title, description, path, home = false, ogPhoto = 'mf6' } = Astro.props;
+const altLang: Lang = lang === 'es' ? 'en' : 'es';
+const site = Astro.site!;
+const canonical = new URL(url(lang, path), site).href;
+const altHref = url(altLang, path);
+const esHref = new URL(url('es', path), site).href;
+const enHref = new URL(url('en', path), site).href;
+const og = await getImage({ src: photo(ogPhoto), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const menuPics = await Promise.all(MENU.map((m) => getImage({ src: photo(m.photo), width: 900, format: 'webp', quality: 76 })));
+const homeHref = url(lang);
+const link = (id: string) => (home ? `#${id}` : `${homeHref}#${id}`);
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: SITE.owner, alternateName: SITE.name,
+  jobTitle: lang === 'en' ? 'Sports photographer' : 'Fotógrafo deportivo', url: new URL('/', site).href,
+  email: `mailto:${SITE.email}`, sameAs: [SITE.instagramUrl],
+  address: { '@type': 'PostalAddress', addressLocality: 'Marbella', addressRegion: 'Málaga', addressCountry: 'ES' },
+  knowsAbout: ['Sports photography', 'Football photography'],
+};
+---
+<!DOCTYPE html>
+<html lang={lang} transition:animate="none">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="es" href={esHref} />
+  <link rel="alternate" hreflang="en" href={enHref} />
+  <link rel="alternate" hreflang="x-default" href={esHref} />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL(og.src, site).href} />
+  <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0b0b0b" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  {home && <meta name="dr-home" content="1" />}
+  <script is:inline>
+    (function(){var d=document.documentElement;var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)d.classList.add('no-motion');
+    var seen=false;try{seen=sessionStorage.getItem('dr-intro')==='1'}catch(e){}
+    if(!rm&&!seen&&d.querySelector('meta[name=dr-home]'))d.classList.add('intro-on')})();
+  </script>
+  <ClientRouter fallback="swap" />
+</head>
+<body data-lang={lang}>
+  <a class="sr" href="#main">{t(lang, ['Saltar al contenido', 'Skip to content'])}</a>
+  <div class="grain" aria-hidden="true" transition:persist="grain"></div>
+
+  {home && (
+    <>
+      <div class="intro" aria-hidden="true">
+        <div class="veil"></div>
+        <svg class="dr" viewBox="300 330 440 360"><path fill-rule="evenodd" d={LOGO_D} /><path fill-rule="evenodd" d={LOGO_R} /></svg>
+        <div class="name mono">DANIRAW PHOTOGRAPHY</div>
+        <button class="skip mono" type="button" tabindex="-1">{t(lang, ['Saltar intro', 'Skip intro'])}</button>
+      </div>
+      <div class="vf intro-only" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </>
+  )}
+
+  <header class="nav" id="nav">
+    <a class="logo" href={home ? '#top' : homeHref} data-go={home ? 'top' : undefined} data-label="Daniraw" aria-label={`${SITE.name}, ${t(lang, ['inicio', 'home'])}`}>
+      <svg viewBox="230 272 564 478" aria-hidden="true"><path d={LOGO_BRACKETS} fill="none" stroke="#fff" stroke-width="25" /><path fill-rule="evenodd" d={LOGO_D} /><path fill-rule="evenodd" d={LOGO_R} /></svg>
+      <span>{SITE.name}</span>
+    </a>
+    <div class="mid mono" aria-hidden="true"><span class="sec"><span id="secname">{home ? t(lang, ['Inicio', 'Home']) : 'Portfolio'}</span></span><span class="bar"><b id="progbar"></b></span></div>
+    <div class="right">
+      <nav class="lang" aria-label={t(lang, ['Idioma', 'Language'])}>
+        <a href={lang === 'es' ? url('es', path) : altHref} aria-current={lang === 'es' ? 'true' : undefined} hreflang="es" lang="es" data-label="Español">ES</a><span aria-hidden="true">/</span><a href={lang === 'en' ? url('en', path) : altHref} aria-current={lang === 'en' ? 'true' : undefined} hreflang="en" lang="en" data-label="English">EN</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">{t(lang, ['Menú', 'Menu'])}<span class="ic" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label={t(lang, ['Menú principal', 'Main menu'])}>
+    <div class="links disp">
+      {MENU.map((m) => <a href={link(m.id)} data-go={home ? m.id : undefined} data-label={t(lang, m.label)} data-pic={m.photo}><span class="t">{t(lang, m.label)}</span></a>)}
+    </div>
+    <div class="pic">{MENU.map((m, i) => <img src={menuPics[i].src} alt="" data-k={m.photo} class={i ? '' : 'on'} loading="lazy" />)}</div>
+    <div class="foot mono"><span>{SITE.location}</span><a href={SITE.instagramUrl} target="_blank" rel="noopener">Instagram @{SITE.instagram}</a><a href={`mailto:${SITE.email}`}>{SITE.email}</a></div>
+  </nav>
+
+  <div class="curtain" aria-hidden="true" transition:persist="curtain"><div class="vfx"><i></i><i></i><i></i><i></i></div><div class="ct disp"><span id="ctxt"></span></div></div>
+  <div class="cur" aria-hidden="true" transition:persist="cursor"><div class="dot"></div><div class="ring"><i></i><i></i><i></i><i></i></div><div class="lbl"></div></div>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="ft">
+    <div class="row">
+      <span>{SITE.name} · {SITE.location}</span>
+      <nav aria-label={t(lang, ['Pie de página', 'Footer'])}>
+        <a href={link('portfolio')} data-go={home ? 'portfolio' : undefined} data-label="Portfolio">Portfolio</a>
+        <a href={link('sobre-mi')} data-go={home ? 'sobre-mi' : undefined} data-label={t(lang, ['Sobre mí', 'About'])}>{t(lang, ['Sobre mí', 'About'])}</a>
+        <a href={link('servicios')} data-go={home ? 'servicios' : undefined} data-label={t(lang, ['Servicios', 'Services'])}>{t(lang, ['Servicios', 'Services'])}</a>
+        <a href={link('contacto')} data-go={home ? 'contacto' : undefined} data-label={t(lang, ['Contacto', 'Contact'])}>{t(lang, ['Contacto', 'Contact'])}</a>
+        <a href={SITE.instagramUrl} target="_blank" rel="noopener">Instagram ↗</a>
+      </nav>
+    </div>
+    <p class="wm disp" aria-hidden="true">{'DANIRAW'.split('').map((c) => <span>{c}</span>)}</p>
+    <div class="base mono">
+      <span>© {new Date().getFullYear()} DANIRAW PHOTOGRAPHY</span>
+      {home && <button type="button" id="replay">{t(lang, ['Ver la intro otra vez', 'Replay intro'])}</button>}
+      <span>{t(lang, ['FOTOGRAFÍA DEPORTIVA', 'SPORTS PHOTOGRAPHY'])}</span>
+    </div>
+  </footer>
+
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label={t(lang, ['Foto ampliada', 'Enlarged photo'])}>
+    <div class="top mono"><span id="lbc"></span><button class="close mono" type="button" id="lbclose" style="display:flex;gap:10px;align-items:center;height:44px">{t(lang, ['CERRAR', 'CLOSE'])} ✕</button></div>
+    <div class="stage"><img id="lbimg" alt="" /><button class="nav2 prev" type="button" id="lbprev" aria-label={t(lang, ['Anterior', 'Previous'])}>←</button><button class="nav2 next" type="button" id="lbnext" aria-label={t(lang, ['Siguiente', 'Next'])}>→</button></div>
+    <div class="bot"><span id="lbt"></span><span class="mono" id="lbx"></span></div>
+  </div>
+
+  <script>
+    import { boot } from '../scripts/main';
+    boot();
+  </script>
+</body>
+</html>

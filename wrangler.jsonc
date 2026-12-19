@@ -1,0 +1,10 @@
+{
+  // Configuración para Cloudflare (Workers con archivos estáticos).
+  // La web se compila en la carpeta dist y Cloudflare la sirve tal cual.
+  "name": "daniraw",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

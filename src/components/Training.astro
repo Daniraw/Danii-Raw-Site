@@ -1,0 +1,30 @@
+---
+import Photo from './Photo.astro';
+import Lbx from './Lbx.astro';
+import { isWide, exifText } from '../data/photos';
+import { TRAINING_COLUMNS, playerOf } from '../data/content';
+import { t, type Lang } from '../data/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section class="tr" id="entrenamientos" data-sec={t(lang, ['Entrenamientos', 'Training'])}>
+  <div class="lay">
+    <div>
+      <div class="sh" style="display:block;margin-bottom:0"><div class="k mono" style="display:flex">{t(lang, ['ENTRENAMIENTOS Y DETALLES', 'TRAINING & DETAILS'])}</div></div>
+      <p class="q serif">{t(lang, ['Lo que pasa cuando no hay nadie mirando.', 'What happens when nobody is watching.'])}</p>
+    </div>
+    <div class="cols3">
+      {TRAINING_COLUMNS.map((col) => (
+        <div class="c">
+          {col.map((k) => (
+            <Lbx k={k} set="training" tag="div" class={`ph-wrap`}>
+              <Photo k={k} alt={playerOf(k)} class={isWide(k) ? 'w' : ''} sizes="(min-width:900px) 22vw, 50vw" widths={[400, 700, 1000]}>
+                <span class="x mono"><span>{playerOf(k).toUpperCase()}</span><span>{exifText(k).split(' · ').slice(0, 2).join(' · ')}</span></span>
+              </Photo>
+            </Lbx>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

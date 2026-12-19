@@ -1,0 +1,13 @@
+---
+/** Foto optimizada (AVIF/WebP, varios tamaños) con fundido al cargar. */
+import { Picture } from 'astro:assets';
+import { photo } from '../data/photos';
+interface Props { k: string; alt?: string; sizes?: string; widths?: number[]; eager?: boolean; class?: string; style?: string; }
+const { k, alt = '', sizes = '(min-width:900px) 40vw, 100vw', widths = [480, 800, 1200, 1800], eager = false, class: cls = '', style } = Astro.props;
+const src = photo(k);
+const w = widths.filter((x) => x <= src.width);
+---
+<div class={`ph ${cls}`} style={style}>
+  <Picture src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="webp" widths={w.length ? w : [src.width]} sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : 'auto'} /><slot />
+</div>
