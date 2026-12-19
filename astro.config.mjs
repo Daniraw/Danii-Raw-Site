@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Cambia "site" por tu dominio cuando lo tengas (p. ej. https://danirawphotography.com)
+// Dominio de la web (se usa para Google, el mapa del sitio y las vistas previas)
 export default defineConfig({
-  site: 'https://daniraw.pages.dev',
+  site: 'https://danirawphotography.com',
   trailingSlash: 'ignore',
   compressHTML: true,
   i18n: {
